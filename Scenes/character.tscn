@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bl0x3q4hwvg1w"]
+
+[ext_resource type="Script" uid="uid://bpq7m4sfoy3gl" path="res://Scripts/character.gd" id="1_owm7s"]
+[ext_resource type="Texture2D" uid="uid://clqjal5107nxg" path="res://Sprites/charater2-export.png" id="2_owm7s"]
+[ext_resource type="Texture2D" uid="uid://dsonxrlh6t7vq" path="res://Sprites/Sprite-0001.png" id="2_ushfy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_owm7s")
+}],
+"loop": 1,
+"name": &"blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ushfy")
+}],
+"loop": 1,
+"name": &"red",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 14.0
+
+[node name="Character" type="Area2D" unique_id=417645646]
+script = ExtResource("1_owm7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=566455553]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"red"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1987015962]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=392545456]
+scale = Vector2(2, 2)

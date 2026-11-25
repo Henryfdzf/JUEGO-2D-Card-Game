@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dijoeqxegu625"]
+
+[ext_resource type="Texture2D" uid="uid://dq4t4dim5u8kg" path="res://Sprites/cell-0001.png" id="1_0vnot"]
+
+[node name="Cell" type="Area2D" unique_id=1260845405]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1543647179]
+scale = Vector2(8, 8)
+texture = ExtResource("1_0vnot")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1781680872]
+scale = Vector2(9.999999, 10)

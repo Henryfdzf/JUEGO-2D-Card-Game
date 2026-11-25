@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://blqrrlkd48na7"]
+
+[ext_resource type="Script" uid="uid://g8ja63b27keg" path="res://Scripts/board.gd" id="1_2wvcj"]
+[ext_resource type="PackedScene" uid="uid://dijoeqxegu625" path="res://Scenes/Cells/cell.tscn" id="2_2wvcj"]
+[ext_resource type="Script" uid="uid://b2yw0kwjidydx" path="res://Scripts/highlight_layer.gd" id="3_uh3b8"]
+
+[node name="Board" type="Node2D" unique_id=1160997948]
+script = ExtResource("1_2wvcj")
+
+[node name="Cell16" parent="." unique_id=1563338737 instance=ExtResource("2_2wvcj")]
+position = Vector2(616, 616)
+
+[node name="Cell15" parent="." unique_id=171019513 instance=ExtResource("2_2wvcj")]
+position = Vector2(368, 616)
+
+[node name="Cell14" parent="." unique_id=1502154501 instance=ExtResource("2_2wvcj")]
+position = Vector2(120, 616)
+
+[node name="Cell13" parent="." unique_id=414985790 instance=ExtResource("2_2wvcj")]
+position = Vector2(-128, 616)
+
+[node name="Cell12" parent="." unique_id=2088153912 instance=ExtResource("2_2wvcj")]
+position = Vector2(616, 368)
+
+[node name="Cell11" parent="." unique_id=337672247 instance=ExtResource("2_2wvcj")]
+position = Vector2(616, 120)
+
+[node name="Cell" parent="." unique_id=1632687203 instance=ExtResource("2_2wvcj")]
+position = Vector2(-128, -128)
+
+[node name="Cell2" parent="." unique_id=34620873 instance=ExtResource("2_2wvcj")]
+position = Vector2(120, -128)
+
+[node name="Cell3" parent="." unique_id=1238380716 instance=ExtResource("2_2wvcj")]
+position = Vector2(-128, 120)
+
+[node name="Cell4" parent="." unique_id=2019531251 instance=ExtResource("2_2wvcj")]
+position = Vector2(120, 120)
+
+[node name="Cell5" parent="." unique_id=200675613 instance=ExtResource("2_2wvcj")]
+position = Vector2(368, -128)
+
+[node name="Cell6" parent="." unique_id=1554127332 instance=ExtResource("2_2wvcj")]
+position = Vector2(368, 120)
+
+[node name="Cell7" parent="." unique_id=2016299566 instance=ExtResource("2_2wvcj")]
+position = Vector2(-128, 368)
+
+[node name="Cell8" parent="." unique_id=1517821970 instance=ExtResource("2_2wvcj")]
+position = Vector2(120, 368)
+
+[node name="Cell9" parent="." unique_id=1818491409 instance=ExtResource("2_2wvcj")]
+position = Vector2(368, 368)
+
+[node name="Cell10" parent="." unique_id=1260845405 instance=ExtResource("2_2wvcj")]
+position = Vector2(616, -128)
+
+[node name="HighlightLayer" type="Node2D" parent="." unique_id=271148355]
+z_index = 10
+script = ExtResource("3_uh3b8")

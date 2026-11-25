@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cng846v1jglxy"]
+
+[ext_resource type="PackedScene" uid="uid://blqrrlkd48na7" path="res://Scenes/board.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bhfafgqs173o6" path="res://Scripts/main.gd" id="1_kry3j"]
+[ext_resource type="Script" uid="uid://bnpvlc738spaw" path="res://Scripts/turn_manager.gd" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://b2hb3bm55trk5" path="res://Scenes/main_menu.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://bl0x3q4hwvg1w" path="res://Scenes/character.tscn" id="5_21xkr"]
+
+[node name="Main" type="Node2D" unique_id=1621031067]
+script = ExtResource("1_kry3j")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2134114161]
+position = Vector2(596, 519.00006)
+scale = Vector2(1.8169931, 2.289335)
+zoom = Vector2(0.5, 0.5)
+
+[node name="GameContent" type="Node2D" parent="." unique_id=1931563888]
+
+[node name="Board" parent="GameContent" unique_id=1160997948 instance=ExtResource("1_jjgbg")]
+position = Vector2(402, 302)
+
+[node name="CharacterRed" parent="GameContent" unique_id=417645646 node_paths=PackedStringArray("board", "turn_manager") instance=ExtResource("5_21xkr")]
+position = Vector2(446.99994, 1394)
+scale = Vector2(7, 7)
+board = NodePath("../Board")
+grid_position = Vector2i(0, 0)
+turn_manager = NodePath("../TurnManager")
+
+[node name="CharacterBlue" parent="GameContent" unique_id=202403139 node_paths=PackedStringArray("board", "turn_manager") instance=ExtResource("5_21xkr")]
+position = Vector2(858.9999, 1406)
+scale = Vector2(7, 7)
+board = NodePath("../Board")
+grid_position = Vector2i(3, 3)
+turn_manager = NodePath("../TurnManager")
+
+[node name="AnimatedSprite2D" parent="GameContent/CharacterBlue" index="0" unique_id=566455553]
+animation = &"blue"
+
+[node name="TurnManager" type="Node" parent="GameContent" unique_id=1728094310 node_paths=PackedStringArray("red_piece", "blue_piece", "turn_label", "timer_label")]
+script = ExtResource("3_8gbba")
+red_piece = NodePath("../CharacterRed")
+blue_piece = NodePath("../CharacterBlue")
+turn_label = NodePath("../HUD/VBoxContainer/TurnLabel1")
+timer_label = NodePath("../HUD/VBoxContainer/TurnLable2")
+
+[node name="TurnTimer" type="Timer" parent="GameContent/TurnManager" unique_id=876152817]
+wait_time = 30.0
+
+[node name="HUD" type="CanvasLayer" parent="GameContent" unique_id=2075445616]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameContent/HUD" unique_id=868311320]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TurnLabel1" type="Label" parent="GameContent/HUD/VBoxContainer" unique_id=1305295791]
+layout_mode = 2
+
+[node name="TurnLable2" type="Label" parent="GameContent/HUD/VBoxContainer" unique_id=1748633375]
+layout_mode = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1561607364]
+
+[node name="MainMenu" parent="CanvasLayer" unique_id=444754788 instance=ExtResource("4_jjvhh")]
+
+[editable path="GameContent/CharacterRed"]
+[editable path="GameContent/CharacterBlue"]
+[editable path="CanvasLayer/MainMenu"]
