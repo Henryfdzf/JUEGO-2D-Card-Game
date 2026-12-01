@@ -44,6 +44,8 @@ func _ready():
 
 
 func start_placement(red_count: int, blue_count: int):
+	reset_placement()
+
 	board = board_manager.current_board
 
 	if board == null:
@@ -140,12 +142,10 @@ func try_place_piece():
 
 
 func advance_placement():
-	# Check whether both teams have finished
 	if red_placed_count >= red_pieces.size() and blue_placed_count >= blue_pieces.size():
 		finish_placement()
 		return
 
-	# Alternate between players when possible
 	if current_team == "Red":
 		if blue_placed_count < blue_pieces.size():
 			current_team = "Blue"
@@ -218,10 +218,13 @@ func update_placement_display():
 
 	if current_team == "Red":
 		total_pieces = red_pieces.size()
+
 		placement_label.add_theme_color_override("font_color", Color("#e53935"))
 		placement_label.text = "RED PLAYER — PLACE PIECE " + str(red_placed_count + 1) + "/" + str(total_pieces)
+
 	else:
 		total_pieces = blue_pieces.size()
+
 		placement_label.add_theme_color_override("font_color", Color("#448aff"))
 		placement_label.text = "BLUE PLAYER — PLACE PIECE " + str(blue_placed_count + 1) + "/" + str(total_pieces)
 
@@ -238,3 +241,37 @@ func finish_placement():
 	turn_manager.start_game()
 
 	print("All pieces placed. Match started!")
+
+
+func reset_placement():
+	is_placing = false
+
+	if placement_label != null:
+		placement_label.hide()
+
+	if board != null:
+		board.clear_highlights()
+
+	# Reset all pieces
+	for piece in red_pieces + blue_pieces:
+		if not is_instance_valid(piece):
+			continue
+
+		piece.visible = false
+		piece.input_pickable = false
+		piece.dragging = false
+		piece.grid_position = Vector2i(-999, -999)
+
+		# Delete duplicated pieces
+		if piece != red_template and piece != blue_template:
+			piece.queue_free()
+
+	# Clear team arrays
+	red_pieces.clear()
+	blue_pieces.clear()
+
+	# Reset placement counters
+	red_placed_count = 0
+	blue_placed_count = 0
+
+	current_team = "Red"

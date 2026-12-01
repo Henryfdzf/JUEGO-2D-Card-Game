@@ -115,19 +115,19 @@ func start_game():
 
 
 func return_to_game_mode_menu():
+	# Stop the match
 	turn_manager.game_started = false
 	turn_manager.turn_timer.stop()
 
-	placement_manager.is_placing = false
-	placement_manager.placement_label.hide()
+	# Reset all placed pieces
+	placement_manager.reset_placement()
 
-	if board_manager.current_board != null:
-		board_manager.current_board.clear_highlights()
-
+	# Hide game
 	game_content.hide()
 	hud.hide()
 	return_button.hide()
 
+	# Return to menu
 	game_mode_menu.show()
 
 
