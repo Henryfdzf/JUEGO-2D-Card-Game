@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://b1nibfpv64d1h" path="res://Scripts/2_menu.gd" id="4_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://bl0x3q4hwvg1w" path="res://Scenes/character.tscn" id="5_21xkr"]
 [ext_resource type="Script" uid="uid://bycfhkwa100rm" path="res://Scripts/teams_menu.gd" id="6_wsu2k"]
+[ext_resource type="Script" uid="uid://crux72uv6t5ci" path="res://Scripts/placement_manager.gd" id="16_k12tt"]
 
 [node name="Main" type="Node2D" unique_id=1621031067]
 script = ExtResource("1_kry3j")
@@ -27,11 +28,21 @@ script = ExtResource("2_6bp64")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1561607364]
 
-[node name="boards_menu" parent="CanvasLayer" unique_id=1814344434 instance=ExtResource("3_fdnlq")]
-script = ExtResource("4_wsu2k")
-
-[node name="teams_menu" parent="CanvasLayer" unique_id=293354840 instance=ExtResource("4_jkdf5")]
+[node name="teams_menu" parent="CanvasLayer" unique_id=1814344434 instance=ExtResource("4_jkdf5")]
 script = ExtResource("6_wsu2k")
+
+[node name="spinBox_blueTeam" parent="CanvasLayer/teams_menu" index="4" unique_id=1546733690]
+min_value = 1.0
+max_value = 3.0
+value = 1.0
+
+[node name="spinBox_redTeam" parent="CanvasLayer/teams_menu" index="5" unique_id=970886586]
+min_value = 1.0
+max_value = 3.0
+value = 1.0
+
+[node name="boards_menu" parent="CanvasLayer" unique_id=2001754020 instance=ExtResource("3_fdnlq")]
+script = ExtResource("4_wsu2k")
 
 [node name="wiki_menu" parent="CanvasLayer" unique_id=1900064958 instance=ExtResource("3_d1ilt")]
 anchors_preset = 15
@@ -101,6 +112,10 @@ layout_mode = 2
 [node name="TurnLable2" type="Label" parent="GameContent/HUD/VBoxContainer" unique_id=1748633375]
 layout_mode = 2
 
+[node name="PlacementManager" type="Node2D" parent="GameContent" unique_id=2064439990]
+script = ExtResource("16_k12tt")
+
+[editable path="CanvasLayer/teams_menu"]
 [editable path="CanvasLayer/boards_menu"]
 [editable path="CanvasLayer/wiki_menu"]
 [editable path="CanvasLayer/2_menu"]

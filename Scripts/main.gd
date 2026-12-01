@@ -14,7 +14,12 @@ extends Node2D
 @onready var board_manager = $GameContent/BoardManager
 @onready var red_piece = $GameContent/CharacterRed
 @onready var blue_piece = $GameContent/CharacterBlue
+@onready var turn_manager = $GameContent/TurnManager
+@onready var placement_manager = $GameContent/PlacementManager
+
 @onready var camera = $Camera2D
+
+var return_button: Button
 
 
 func _ready():
@@ -26,6 +31,8 @@ func _ready():
 	wiki_menu.hide()
 	boards_menu.hide()
 	teams_menu.hide()
+
+	create_return_button()
 
 	update_board()
 
@@ -43,13 +50,32 @@ func _ready():
 	boards_menu.board_selected.connect(select_board)
 
 
+func create_return_button():
+	return_button = Button.new()
+	return_button.text = "RETURN"
+	return_button.custom_minimum_size = Vector2(110, 35)
+
+	$CanvasLayer.add_child(return_button)
+
+	return_button.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+
+	return_button.offset_left = 20
+	return_button.offset_top = -55
+	return_button.offset_right = 130
+	return_button.offset_bottom = -20
+
+	return_button.z_index = 100
+	return_button.hide()
+
+	return_button.pressed.connect(return_to_game_mode_menu)
+
+
 func update_board():
 	var active_board = board_manager.current_board
 
 	if active_board == null:
 		return
 
-	# Ensure pieces occupy valid cells on the selected board.
 	for piece in [red_piece, blue_piece]:
 		if not active_board.has_cell(piece.grid_position):
 			var closest_cell = Vector2i.ZERO
@@ -80,8 +106,29 @@ func start_game():
 
 	game_content.show()
 	hud.show()
+	return_button.show()
 
-	$GameContent/TurnManager.start_game()
+	var red_count = int(teams_menu.get_node("spinBox_redTeam").value)
+	var blue_count = int(teams_menu.get_node("spinBox_blueTeam").value)
+
+	placement_manager.start_placement(red_count, blue_count)
+
+
+func return_to_game_mode_menu():
+	turn_manager.game_started = false
+	turn_manager.turn_timer.stop()
+
+	placement_manager.is_placing = false
+	placement_manager.placement_label.hide()
+
+	if board_manager.current_board != null:
+		board_manager.current_board.clear_highlights()
+
+	game_content.hide()
+	hud.hide()
+	return_button.hide()
+
+	game_mode_menu.show()
 
 
 func open_wiki_menu():

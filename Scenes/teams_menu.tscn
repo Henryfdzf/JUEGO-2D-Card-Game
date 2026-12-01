@@ -12,20 +12,45 @@ offset_right = 1155.0
 offset_bottom = 648.0
 color = Color(0.18431373, 0.5294118, 0.50980395, 1)
 
-[node name="Return" type="Button" parent="ColorRect" unique_id=370448296]
+[node name="Return" type="Button" parent="." unique_id=370448296]
 layout_mode = 0
-offset_left = 384.0
-offset_top = 557.0
-offset_right = 704.0
-offset_bottom = 588.0
+offset_left = 389.0
+offset_top = 551.0
+offset_right = 709.0
+offset_bottom = 582.0
 text = "Return
 "
 
-[node name="Label" type="Label" parent="." unique_id=114170720]
+[node name="label_blueTeam" type="Label" parent="." unique_id=2039840257]
 layout_mode = 0
-offset_left = 374.0
-offset_top = 181.0
-offset_right = 410.0
-offset_bottom = 204.0
-scale = Vector2(8.467132, 6.985122)
-text = "teams"
+offset_left = 134.0
+offset_top = 172.0
+offset_right = 226.00002
+offset_bottom = 195.0
+scale = Vector2(3.4000013, 3.76)
+text = "BLUE TEAM "
+
+[node name="label_redTeam" type="Label" parent="." unique_id=1300554726]
+layout_mode = 0
+offset_left = 671.0
+offset_top = 172.0
+offset_right = 763.0
+offset_bottom = 195.0
+scale = Vector2(3.4000013, 3.76)
+text = "RED TEAM "
+
+[node name="spinBox_blueTeam" type="SpinBox" parent="." unique_id=1546733690]
+layout_mode = 0
+offset_left = 187.0
+offset_top = 333.00003
+offset_right = 273.5
+offset_bottom = 364.00003
+scale = Vector2(2.0624216, 1.752241)
+
+[node name="spinBox_redTeam" type="SpinBox" parent="." unique_id=970886586]
+layout_mode = 0
+offset_left = 726.99994
+offset_top = 342.0
+offset_right = 813.49994
+offset_bottom = 373.0
+scale = Vector2(2.0624216, 1.752241)
