@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://cn0k3w2cbf82a"]
+
+[ext_resource type="Script" uid="uid://g8ja63b27keg" path="res://Scripts/board.gd" id="1_l2f1n"]
+[ext_resource type="Script" uid="uid://b2yw0kwjidydx" path="res://Scripts/highlight_layer.gd" id="3_48eav"]
+[ext_resource type="PackedScene" uid="uid://cuoaqpayhq8nm" path="res://Scenes/Cells/cellPlain.tscn" id="3_l2f1n"]
+
+[node name="Board" type="Node2D" unique_id=1160997948]
+script = ExtResource("1_l2f1n")
+
+[node name="HighlightLayer" type="Node2D" parent="." unique_id=271148355]
+z_index = 10
+script = ExtResource("3_48eav")
+
+[node name="Cell39" parent="." unique_id=1260845405 instance=ExtResource("3_l2f1n")]
+position = Vector2(1616, 376)
+
+[node name="Cell40" parent="." unique_id=510084434 instance=ExtResource("3_l2f1n")]
+position = Vector2(1616, 128)
+
+[node name="Cell41" parent="." unique_id=1268314207 instance=ExtResource("3_l2f1n")]
+position = Vector2(1616, 872)
+
+[node name="Cell42" parent="." unique_id=42473416 instance=ExtResource("3_l2f1n")]
+position = Vector2(1616, 624)
+
+[node name="Cell43" parent="." unique_id=115783759 instance=ExtResource("3_l2f1n")]
+position = Vector2(1616, 1120)
+
+[node name="Cell44" parent="." unique_id=176278476 instance=ExtResource("3_l2f1n")]
+position = Vector2(1616, 1368)
+
+[node name="Cell13" parent="." unique_id=1248316805 instance=ExtResource("3_l2f1n")]
+position = Vector2(1368, 376)
+
+[node name="Cell14" parent="." unique_id=1902719620 instance=ExtResource("3_l2f1n")]
+position = Vector2(1120, 376)
+
+[node name="Cell15" parent="." unique_id=481901600 instance=ExtResource("3_l2f1n")]
+position = Vector2(872, 376)
+
+[node name="Cell16" parent="." unique_id=1848008040 instance=ExtResource("3_l2f1n")]
+position = Vector2(1368, 128)
+
+[node name="Cell17" parent="." unique_id=111329084 instance=ExtResource("3_l2f1n")]
+position = Vector2(1120, 128)
+
+[node name="Cell18" parent="." unique_id=1989325383 instance=ExtResource("3_l2f1n")]
+position = Vector2(872, 128)
+
+[node name="Cell19" parent="." unique_id=571572812 instance=ExtResource("3_l2f1n")]
+position = Vector2(1368, 872)
+
+[node name="Cell22" parent="." unique_id=904931146 instance=ExtResource("3_l2f1n")]
+position = Vector2(1368, 624)
+
+[node name="Cell6" parent="." unique_id=1724054544 instance=ExtResource("3_l2f1n")]
+position = Vector2(624, 376)
+
+[node name="Cell5" parent="." unique_id=1721400690 instance=ExtResource("3_l2f1n")]
+position = Vector2(376, 376)
+
+[node name="Cell4" parent="." unique_id=1149979965 instance=ExtResource("3_l2f1n")]
+position = Vector2(128, 376)
+
+[node name="Cell3" parent="." unique_id=185023221 instance=ExtResource("3_l2f1n")]
+position = Vector2(624, 128)
+
+[node name="Cell2" parent="." unique_id=1447404790 instance=ExtResource("3_l2f1n")]
+position = Vector2(376, 128)
+
+[node name="Cell" parent="." unique_id=344381329 instance=ExtResource("3_l2f1n")]
+position = Vector2(128, 128)
+
+[node name="Cell8" parent="." unique_id=395155171 instance=ExtResource("3_l2f1n")]
+position = Vector2(376, 872)
+
+[node name="Cell9" parent="." unique_id=1582289486 instance=ExtResource("3_l2f1n")]
+position = Vector2(128, 872)
+
+[node name="Cell11" parent="." unique_id=1777348137 instance=ExtResource("3_l2f1n")]
+position = Vector2(376, 624)
+
+[node name="Cell12" parent="." unique_id=1400396653 instance=ExtResource("3_l2f1n")]
+position = Vector2(128, 624)
+
+[node name="Cell25" parent="." unique_id=575018698 instance=ExtResource("3_l2f1n")]
+position = Vector2(1368, 1120)
+
+[node name="Cell26" parent="." unique_id=635893763 instance=ExtResource("3_l2f1n")]
+position = Vector2(1120, 1120)
+
+[node name="Cell27" parent="." unique_id=1714245698 instance=ExtResource("3_l2f1n")]
+position = Vector2(872, 1120)
+
+[node name="Cell28" parent="." unique_id=7719536 instance=ExtResource("3_l2f1n")]
+position = Vector2(624, 1120)
+
+[node name="Cell29" parent="." unique_id=1011649128 instance=ExtResource("3_l2f1n")]
+position = Vector2(376, 1120)
+
+[node name="Cell30" parent="." unique_id=557882766 instance=ExtResource("3_l2f1n")]
+position = Vector2(128, 1120)
+
+[node name="Cell31" parent="." unique_id=1032339288 instance=ExtResource("3_l2f1n")]
+position = Vector2(1368, 1368)
+
+[node name="Cell32" parent="." unique_id=1257015496 instance=ExtResource("3_l2f1n")]
+position = Vector2(1120, 1368)
+
+[node name="Cell33" parent="." unique_id=1543915551 instance=ExtResource("3_l2f1n")]
+position = Vector2(872, 1368)
+
+[node name="Cell34" parent="." unique_id=909446858 instance=ExtResource("3_l2f1n")]
+position = Vector2(624, 1368)
+
+[node name="Cell35" parent="." unique_id=1528872556 instance=ExtResource("3_l2f1n")]
+position = Vector2(376, 1368)
+
+[node name="Cell36" parent="." unique_id=2043250718 instance=ExtResource("3_l2f1n")]
+position = Vector2(128, 1368)
+
+[node name="Cell37" parent="." unique_id=655559701 instance=ExtResource("3_l2f1n")]
+position = Vector2(872, 1616)
+
+[node name="Cell45" parent="." unique_id=1280383361 instance=ExtResource("3_l2f1n")]
+position = Vector2(872, -120)

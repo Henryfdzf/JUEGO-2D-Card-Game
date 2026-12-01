@@ -10,3 +10,11 @@ texture = ExtResource("1_0vnot")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1781680872]
 scale = Vector2(9.999999, 10)
+
+[node name="CoordinateLabel" type="Label" parent="." unique_id=1267659280]
+offset_left = 72.0
+offset_top = 96.0
+offset_right = 112.0
+offset_bottom = 119.0
+theme_override_font_sizes/font_size = 12
+text = "(0, 0)"

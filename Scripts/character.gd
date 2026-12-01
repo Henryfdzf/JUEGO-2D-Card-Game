@@ -11,19 +11,23 @@ var dragging := false
 
 
 func _ready():
-	if board == null:
-		push_error("Board has not been assigned!")
-		return
-
 	input_pickable = true
 	input_event.connect(_on_input_event)
-
 	add_to_group("pieces")
 
+	if board != null:
+		set_board(board)
+
+
+func set_board(new_board: Node2D):
+	board = new_board
 	global_position = board.get_cell_position(grid_position)
 
 
 func _on_input_event(_viewport, event, _shape_idx):
+	if board == null:
+		return
+
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 
@@ -32,7 +36,6 @@ func _on_input_event(_viewport, event, _shape_idx):
 
 			dragging = true
 			board.show_highlights(get_valid_moves())
-
 
 
 func _input(event):
@@ -47,13 +50,10 @@ func _input(event):
 			dragging = false
 
 			var moved = snap_to_cell()
-
 			board.clear_highlights()
 
 			if moved:
 				turn_manager.end_turn(self)
-
-
 
 
 func get_valid_moves() -> Array[Vector2i]:
@@ -65,14 +65,12 @@ func get_valid_moves() -> Array[Vector2i]:
 		if difference == Vector2i.ZERO:
 			continue
 
-		# Movement range
 		if abs(difference.x) > movement_range:
 			continue
 
 		if abs(difference.y) > movement_range:
 			continue
 
-		# Diagonal movement
 		if not can_move_diagonally and difference.x != 0 and difference.y != 0:
 			continue
 
@@ -84,7 +82,6 @@ func get_valid_moves() -> Array[Vector2i]:
 	return moves
 
 
-
 func is_occupied(cell: Vector2i) -> bool:
 	for piece in get_tree().get_nodes_in_group("pieces"):
 		if piece == self:
@@ -94,7 +91,6 @@ func is_occupied(cell: Vector2i) -> bool:
 			return true
 
 	return false
-
 
 
 func snap_to_cell() -> bool:
@@ -112,6 +108,7 @@ func snap_to_cell() -> bool:
 	if closest_cell in get_valid_moves():
 		grid_position = closest_cell
 		global_position = board.get_cell_position(grid_position)
+
 		print(name, " position: ", grid_position)
 		return true
 

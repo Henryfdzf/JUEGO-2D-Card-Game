@@ -40,12 +40,20 @@ func find_cells():
 		if unique_y.is_empty() or abs(y - unique_y[-1]) > 1.0:
 			unique_y.append(y)
 
-	# Assign grid coordinates
+	# Assign grid coordinates and update labels
 	for marker in markers:
 		var col = nearest_index(unique_x, marker.global_position.x)
 		var row = nearest_index(unique_y, marker.global_position.y)
 
-		cell_positions[Vector2i(col, row)] = marker.global_position
+		var grid_coord = Vector2i(col, row)
+
+		cell_positions[grid_coord] = marker.global_position
+
+		var cell = marker.get_parent()
+		var label = cell.get_node_or_null("CoordinateLabel")
+
+		if label != null:
+			label.text = str(grid_coord)
 
 	print("Cells detected: ", cell_positions.size())
 

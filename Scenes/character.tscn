@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpq7m4sfoy3gl" path="res://Scripts/character.gd" id="1_owm7s"]
 [ext_resource type="Texture2D" uid="uid://clqjal5107nxg" path="res://Sprites/charater2-export.png" id="2_owm7s"]
-[ext_resource type="Texture2D" uid="uid://dsonxrlh6t7vq" path="res://Sprites/Sprite-0001.png" id="2_ushfy"]
+[ext_resource type="Texture2D" uid="uid://cotfxl5gr8osy" path="res://Sprites/red.png" id="3_owm7s"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -16,7 +16,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_ushfy")
+"texture": ExtResource("3_owm7s")
 }],
 "loop": 1,
 "name": &"red",

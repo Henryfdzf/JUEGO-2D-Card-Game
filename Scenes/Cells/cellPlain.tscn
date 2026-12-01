@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cuoaqpayhq8nm"]
+
+[ext_resource type="Texture2D" uid="uid://dsonxrlh6t7vq" path="res://Sprites/Sprite-0001.png" id="1_6ge06"]
+
+[node name="Cell" type="Area2D" unique_id=1260845405]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1543647179]
+scale = Vector2(8, 8)
+texture = ExtResource("1_6ge06")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1781680872]
+scale = Vector2(9.999999, 10)
+
+[node name="CoordinateLabel" type="Label" parent="." unique_id=645006768]
+offset_left = 72.0
+offset_top = 96.0
+offset_right = 112.0
+offset_bottom = 119.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "(0, 0)"

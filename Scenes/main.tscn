@@ -1,10 +1,20 @@
 [gd_scene format=3 uid="uid://cng846v1jglxy"]
 
-[ext_resource type="PackedScene" uid="uid://blqrrlkd48na7" path="res://Scenes/board.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://bhfafgqs173o6" path="res://Scripts/main.gd" id="1_kry3j"]
+[ext_resource type="Script" uid="uid://lhyejqpngwxi" path="res://Scripts/camera_2d.gd" id="2_6bp64"]
 [ext_resource type="Script" uid="uid://bnpvlc738spaw" path="res://Scripts/turn_manager.gd" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://briwq2l01pwuj" path="res://Scenes/2_menu.tscn" id="3_344ge"]
+[ext_resource type="PackedScene" uid="uid://ctqmnaeb3fjgk" path="res://Scenes/wiki_menu.tscn" id="3_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://c7m06pdc5f6qc" path="res://Scenes/boards_menu.tscn" id="3_fdnlq"]
+[ext_resource type="Script" uid="uid://b3g8j0xpnhmgr" path="res://Scripts/board_manager.gd" id="3_kry3j"]
+[ext_resource type="Script" uid="uid://dn7geodeav1io" path="res://Scripts/wiki_menu.gd" id="4_6iyac"]
+[ext_resource type="PackedScene" uid="uid://cn0k3w2cbf82a" path="res://Scenes/Boards/boardPlain.tscn" id="4_21xkr"]
 [ext_resource type="PackedScene" uid="uid://b2hb3bm55trk5" path="res://Scenes/main_menu.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://dx5nioxws5h2d" path="res://Scenes/teams_menu.tscn" id="4_jkdf5"]
+[ext_resource type="Script" uid="uid://b7amt08cq1ddp" path="res://Scripts/boards_menu.gd" id="4_wsu2k"]
+[ext_resource type="Script" uid="uid://b1nibfpv64d1h" path="res://Scripts/2_menu.gd" id="4_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://bl0x3q4hwvg1w" path="res://Scenes/character.tscn" id="5_21xkr"]
+[ext_resource type="Script" uid="uid://bycfhkwa100rm" path="res://Scripts/teams_menu.gd" id="6_wsu2k"]
 
 [node name="Main" type="Node2D" unique_id=1621031067]
 script = ExtResource("1_kry3j")
@@ -13,28 +23,61 @@ script = ExtResource("1_kry3j")
 position = Vector2(596, 519.00006)
 scale = Vector2(1.8169931, 2.289335)
 zoom = Vector2(0.5, 0.5)
+script = ExtResource("2_6bp64")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1561607364]
+
+[node name="boards_menu" parent="CanvasLayer" unique_id=1814344434 instance=ExtResource("3_fdnlq")]
+script = ExtResource("4_wsu2k")
+
+[node name="teams_menu" parent="CanvasLayer" unique_id=293354840 instance=ExtResource("4_jkdf5")]
+script = ExtResource("6_wsu2k")
+
+[node name="wiki_menu" parent="CanvasLayer" unique_id=1900064958 instance=ExtResource("3_d1ilt")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_6iyac")
+
+[node name="2_menu" parent="CanvasLayer" unique_id=1211657842 instance=ExtResource("3_344ge")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_ynf5e")
+
+[node name="MainMenu" parent="CanvasLayer" unique_id=444754788 instance=ExtResource("4_jjvhh")]
 
 [node name="GameContent" type="Node2D" parent="." unique_id=1931563888]
 
-[node name="Board" parent="GameContent" unique_id=1160997948 instance=ExtResource("1_jjgbg")]
-position = Vector2(402, 302)
+[node name="BoardManager" type="Node2D" parent="GameContent" unique_id=1315395029]
+script = ExtResource("3_kry3j")
+board_scene = ExtResource("4_21xkr")
 
-[node name="CharacterRed" parent="GameContent" unique_id=417645646 node_paths=PackedStringArray("board", "turn_manager") instance=ExtResource("5_21xkr")]
-position = Vector2(446.99994, 1394)
+[node name="CharacterRed" parent="GameContent" unique_id=417645646 node_paths=PackedStringArray("turn_manager") instance=ExtResource("5_21xkr")]
+position = Vector2(518, 1399)
 scale = Vector2(7, 7)
-board = NodePath("../Board")
-grid_position = Vector2i(0, 0)
+grid_position = Vector2i(3, 0)
 turn_manager = NodePath("../TurnManager")
 
-[node name="CharacterBlue" parent="GameContent" unique_id=202403139 node_paths=PackedStringArray("board", "turn_manager") instance=ExtResource("5_21xkr")]
+[node name="CharacterBlue" parent="GameContent" unique_id=202403139 node_paths=PackedStringArray("turn_manager") instance=ExtResource("5_21xkr")]
 position = Vector2(858.9999, 1406)
 scale = Vector2(7, 7)
-board = NodePath("../Board")
-grid_position = Vector2i(3, 3)
+grid_position = Vector2i(3, 7)
 turn_manager = NodePath("../TurnManager")
 
 [node name="AnimatedSprite2D" parent="GameContent/CharacterBlue" index="0" unique_id=566455553]
 animation = &"blue"
+
+[node name="CollisionShape2D" parent="GameContent/CharacterBlue" index="1" unique_id=1987015962]
+position = Vector2(0.14287457, 0)
 
 [node name="TurnManager" type="Node" parent="GameContent" unique_id=1728094310 node_paths=PackedStringArray("red_piece", "blue_piece", "turn_label", "timer_label")]
 script = ExtResource("3_8gbba")
@@ -58,10 +101,9 @@ layout_mode = 2
 [node name="TurnLable2" type="Label" parent="GameContent/HUD/VBoxContainer" unique_id=1748633375]
 layout_mode = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1561607364]
-
-[node name="MainMenu" parent="CanvasLayer" unique_id=444754788 instance=ExtResource("4_jjvhh")]
-
+[editable path="CanvasLayer/boards_menu"]
+[editable path="CanvasLayer/wiki_menu"]
+[editable path="CanvasLayer/2_menu"]
+[editable path="CanvasLayer/MainMenu"]
 [editable path="GameContent/CharacterRed"]
 [editable path="GameContent/CharacterBlue"]
-[editable path="CanvasLayer/MainMenu"]
